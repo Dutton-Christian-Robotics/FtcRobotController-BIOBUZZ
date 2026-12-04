@@ -14,10 +14,18 @@ import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderUtiliti
 public class DriverControlledOpMode extends LinearOpMode {
 	BuzzBot bot;
 
+	public DefenderAnalogModifier gamepad1RightStickXModifier;
+
+
 	@Override
 	public void runOpMode() {
 
 		bot = new BuzzBot(hardwareMap, BuzzBotConfiguration.class, telemetry);
+
+		gamepad1RightStickXModifier =  new DefenderAnalogModifier(
+			   BuzzBotConfiguration.GAMEPAD1_RIGHT_STICK_X_CURVE,
+			   BuzzBotConfiguration.GAMEPAD1_RIGHT_STICK_X_MAX
+		);
 
 		bot.shooter.moveGateToBlockPosition();
 
@@ -70,7 +78,12 @@ public class DriverControlledOpMode extends LinearOpMode {
 			bot.drivetrain.driveNoProportional(
 				   -1 * gamepad1.left_stick_y,
 				   (gamepad1.right_trigger - gamepad1.left_trigger),
-				   gamepad1.right_stick_x);
+				   gamepad1RightStickXModifier.modify(gamepad1.right_stick_x));
+
+//			bot.drivetrain.driveNoProportional(
+//				   gamepad1.left_stick_y,
+//				   (gamepad1.right_trigger - gamepad1.left_trigger),
+//				   gamepad1RightStickXModifier.modify(gamepad1.right_stick_x));
 
 			if (gamepad2.leftTriggerWasPressed()) {
 				bot.intake.turnOn();

@@ -36,11 +36,11 @@ public class BuzzBotIntake extends DefenderBotSystem {
 
         currentPower = Math.min(p, BuzzBotConfiguration.INTAKE_MOTOR_POWER_MAX);
         turnOn();
-
     }
-    public void reverse(){
+    public void reverse() {
 
         motor.setPower(-currentPower);
     }
+
 }
 
