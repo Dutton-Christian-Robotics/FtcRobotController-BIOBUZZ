@@ -3,8 +3,7 @@ package org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine;
 
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBot;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
-import org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous.BuzzBotAutonomousOpMode;
-import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotAutonomousOpMode;
 
 import java.util.ArrayList;
 
@@ -62,7 +61,7 @@ public class DefenderStateMachine {
 
 	public DefenderStateMachine setStartingPosition(DefenderBotPosition position) {
 		if (bot != null) {
-			initStates.add(SetCurrentPositionState.where(position));
+			initStates.add(SetCurrentPositionState.where(position).setLabel("SETTING STARTING POSITION"));
 		} else {
 			throw new RuntimeException("State machine has no bot. Cannot set starting position without a bot.");
 		}
