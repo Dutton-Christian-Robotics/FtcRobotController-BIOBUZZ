@@ -1,9 +1,7 @@
-package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
+package org.firstinspires.ftc.teamcode.dcs15815.BuzzBot;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBot;
-import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotConfiguration;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderUtilities.DefenderAlliance;
 
 

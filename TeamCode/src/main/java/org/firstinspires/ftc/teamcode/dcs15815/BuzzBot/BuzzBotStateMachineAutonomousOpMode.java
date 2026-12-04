@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
+package org.firstinspires.ftc.teamcode.dcs15815.BuzzBot;
 
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderUtilities.DefenderAlliance;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DefenderStateMachine;
@@ -7,7 +7,7 @@ public abstract class BuzzBotStateMachineAutonomousOpMode extends BuzzBotAutonom
 
 	DefenderAlliance.Color allianceColor = DefenderAlliance.Color.UNKNOWN;
 
-	DefenderStateMachine stateMachine = new DefenderStateMachine();
+	public DefenderStateMachine stateMachine = new DefenderStateMachine();
 
 	@Override
 	public abstract void setup();
