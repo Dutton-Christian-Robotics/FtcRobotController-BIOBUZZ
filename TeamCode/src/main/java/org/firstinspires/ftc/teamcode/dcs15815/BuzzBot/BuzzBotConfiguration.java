@@ -156,7 +156,7 @@ public class BuzzBotConfiguration {
 	public static double DRIVETRAIN_POWER_MAX_AUTONOMOUS = 0.6;
 	public static long SHOOTER_SHOOT_TIME_AUTONOMOUS = 3000;
 	public static long VISION_WAIT_FOR_READY_TIME_AUTONOMOUS = 3000;
-	public static long VISION_WAIT_FOR_HIVE_TIP_TIME_AUTONOMOUS = 10000;
+	public static long VISION_WAIT_FOR_HIVE_TIP_TIME_AUTONOMOUS = 15000;
 	public static long SHOOTER_WAIT_FOR_TIP_TO_FINISH_TIME_AUTONOMOUS = 3000;
 
 /* METHODS -------------------------------------------------------- */
