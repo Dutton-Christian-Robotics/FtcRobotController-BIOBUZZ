@@ -111,7 +111,7 @@ public class TimedDriveState extends DefenderState {
 			bot.drivetrain.stopDriving();
 			isFinished = true;
 		} else {
-			bot.drivetrain.driveNoProportional(-1 * motion.getForward(), motion.getStrafe(), motion.getRotate());
+			bot.drivetrain.driveNoProportional(motion.getForward(), motion.getStrafe(), motion.getRotate());
 		}
 	}
 }

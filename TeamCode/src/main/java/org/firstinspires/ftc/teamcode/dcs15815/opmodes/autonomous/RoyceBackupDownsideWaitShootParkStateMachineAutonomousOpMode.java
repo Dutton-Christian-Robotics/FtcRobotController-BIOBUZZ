@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotWaitThenShootState
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotMotion;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.TimedDriveState;
 
-@Autonomous(name = "DOWN: Wait + Shoot + Park", group = "Down", preselectTeleOp = "Driver Controlled")
+@Autonomous(name = "DOWN: Wait + Shoot + Park (Backup)", group = "BACKUP", preselectTeleOp = "Driver Controlled")
 public class RoyceBackupDownsideWaitShootParkStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonomousOpMode {
 
     @Override
@@ -29,7 +29,8 @@ public class RoyceBackupDownsideWaitShootParkStateMachineAutonomousOpMode extend
                     .setLabel("MOVE AWAY FROM THE WALL")
             ).andThen(
                 TimedDriveState
-                    .moving(DefenderBotMotion.make(0, .6, 0), 1800)
+                    .moving(DefenderBotMotion.make(0, -.6, 0), 1800)
+//                        .moving(DefenderBotMotion.make(0, .6, 0), 1800)
                     .setLabel("STRAFE")
             );
     }

@@ -104,8 +104,7 @@ public class BuzzBotConfiguration {
 
 /* GAMEPADS -------------------------------------------------------- */
 
-	public static double GAMEPAD1_RIGHT_STICK_X_CURVE = 1;
-//	public static double GAMEPAD1_RIGHT_STICK_X_CURVE = 4;
+	public static double GAMEPAD1_RIGHT_STICK_X_CURVE = 4;
 	public static double GAMEPAD1_RIGHT_STICK_X_MAX = 1;
 
 

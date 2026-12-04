@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotShootState;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotMotion;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.TimedDriveState;
 
-@Autonomous(name = "UP: Shoot + Park", group = "Up", preselectTeleOp = "Driver Controlled")
+@Autonomous(name = "UP: Shoot + Park (Backup)", group = "BACKUP", preselectTeleOp = "Driver Controlled")
 public class SamBackupUpsideShootParkStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonomousOpMode {
 
     @Override
@@ -25,19 +25,21 @@ public class SamBackupUpsideShootParkStateMachineAutonomousOpMode extends BuzzBo
                     .setLabel("SHOOT THE PRELOADS")
             ).andThen(
                 TimedDriveState
-                    .moving(DefenderBotMotion.make(-0.4, 0, 0), 500)
+                    .moving(DefenderBotMotion.make(-0.4, 0, 0), 750)
                     .setLabel("MOVE AWAY FROM THE WALL")
             ).andThen(
                 TimedDriveState
-                    .moving(DefenderBotMotion.make(0, -.6, 0), 1300)
+//                    .moving(DefenderBotMotion.make(0, -.6, 0), 1300)
+                        .moving(DefenderBotMotion.make(0, .6, 0), 1100)
                     .setLabel("STRAFE")
             ).andThen(
                 TimedDriveState
-                    .moving(DefenderBotMotion.make(-0.40, 0, 0), 2500)
+                    .moving(DefenderBotMotion.make(-0.40, 0, 0), 2600)
                     .setLabel("GO PARK")
             ).andThen(
                 TimedDriveState
-                    .moving(DefenderBotMotion.make(0, 0.2, 0), 500)
+//                    .moving(DefenderBotMotion.make(0, 0.2, 0), 500)
+                        .moving(DefenderBotMotion.make(0, -0.2, 0), 500)
                     .setLabel("SAFETY STRAFE")
             );
     }
