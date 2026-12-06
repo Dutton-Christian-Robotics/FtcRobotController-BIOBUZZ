@@ -28,6 +28,10 @@ public abstract class BuzzBotAutonomousOpMode extends LinearOpMode {
 
     }
 
+    public void finalInit() {
+
+    }
+
     @Override
     public final void runOpMode() {
         bot = new BuzzBot(hardwareMap, BuzzBotConfiguration.class, telemetry);
@@ -63,6 +67,7 @@ public abstract class BuzzBotAutonomousOpMode extends LinearOpMode {
         }
         telemetry.update();
 
+        finalInit();
 
         waitForStart();
 

@@ -12,8 +12,8 @@ public class DefenderStateMachine {
 
 	private DefenderState currentState;
 	public DefenderBot bot;
-	private boolean isFinished = false;
-	private boolean isDoneWithInit = false;
+	public boolean isFinished = false;
+	public boolean isDoneWithInit = false;
 	public BuzzBotAutonomousOpMode opMode = null;
 	public boolean isDebugging = false;
 
@@ -119,14 +119,14 @@ public class DefenderStateMachine {
 	public void run() {
 //		ArrayList<DefenderEvent> events = new ArrayList<>();
 
-		if (!isDoneWithInit) {
-			// All states to run during init should be single-run = no loops; we're not built to loop through them here
-			for (DefenderState s : initStates) {
-				s.setIsStarted(true);
-				s.run();
-			}
-			isDoneWithInit = true;
-		}
+//		if (!isDoneWithInit) {
+//			// All states to run during init should be single-run = no loops; we're not built to loop through them here
+//			for (DefenderState s : initStates) {
+//				s.setIsStarted(true);
+//				s.run();
+//			}
+//			isDoneWithInit = true;
+//		}
 
 		if (isFinished || !opMode.opModeIsActive()) {
 			return;
