@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine;
 
 
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotAutonomousOpMode;
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotConfiguration;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBot;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
-import org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous.BuzzBotAutonomousOpMode;
-import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
+import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotSuperPosition;
 
 import java.util.ArrayList;
 
@@ -13,8 +14,8 @@ public class DefenderStateMachine {
 
 	private DefenderState currentState;
 	public DefenderBot bot;
-	private boolean isFinished = false;
-	private boolean isDoneWithInit = false;
+	public boolean isFinished = false;
+	public boolean isDoneWithInit = false;
 	public BuzzBotAutonomousOpMode opMode = null;
 	public boolean isDebugging = false;
 
@@ -60,9 +61,43 @@ public class DefenderStateMachine {
 		return this;
 	}
 
+
+	public DefenderStateMachine setStartingSuperPosition(String configName) {
+		DefenderBotSuperPosition p;
+		try {
+			p = (DefenderBotSuperPosition) BuzzBotConfiguration.class.getField(configName).get(BuzzBotConfiguration.class);
+			this.setStartingPosition(p.collapse());
+		} catch (Exception e) {
+			System.out.println("Could not find that superposition.");
+		}
+		return this;
+	}
+
+	public DefenderStateMachine setStartingPosition(String configName) {
+		DefenderBotPosition p;
+		try {
+			p = (DefenderBotPosition) BuzzBotConfiguration.class.getField(configName).get(BuzzBotConfiguration.class);
+			this.setStartingPosition(p);
+		} catch (Exception e) {
+			System.out.println("Could not find that position.");
+		}
+		return this;
+	}
+
+	public DefenderStateMachine setStartingPosition(DefenderBotSuperPosition p) {
+		setStartingPosition(p.collapse());
+		return this;
+	}
+
+
 	public DefenderStateMachine setStartingPosition(DefenderBotPosition position) {
 		if (bot != null) {
-			initStates.add(SetCurrentPositionState.where(position));
+			initStates.add(
+				   SetCurrentPositionState
+						 .where(position)
+						 .setStateMachine(this)
+						 .setLabel("SETTING STARTING POSITION")
+			);
 		} else {
 			throw new RuntimeException("State machine has no bot. Cannot set starting position without a bot.");
 		}
@@ -120,14 +155,14 @@ public class DefenderStateMachine {
 	public void run() {
 //		ArrayList<DefenderEvent> events = new ArrayList<>();
 
-		if (!isDoneWithInit) {
-			// All states to run during init should be single-run = no loops; we're not built to loop through them here
-			for (DefenderState s : initStates) {
-				s.setIsStarted(true);
-				s.run();
-			}
-			isDoneWithInit = true;
-		}
+//		if (!isDoneWithInit) {
+//			// All states to run during init should be single-run = no loops; we're not built to loop through them here
+//			for (DefenderState s : initStates) {
+//				s.setIsStarted(true);
+//				s.run();
+//			}
+//			isDoneWithInit = true;
+//		}
 
 		if (isFinished || !opMode.opModeIsActive()) {
 			return;

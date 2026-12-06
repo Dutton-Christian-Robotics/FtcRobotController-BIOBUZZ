@@ -1,13 +1,11 @@
-package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
+package org.firstinspires.ftc.teamcode.dcs15815.opmodes.samples;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
-import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotShootState;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderUtilities.DefenderAlliance;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DefenderStateMachine;
-import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DriveToPositionState;
-import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.RunOnceState;
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotAutonomousOpMode;
 
 @Disabled
 @Autonomous(name = "Decode", group = "9a", preselectTeleOp = "Driver Operated")

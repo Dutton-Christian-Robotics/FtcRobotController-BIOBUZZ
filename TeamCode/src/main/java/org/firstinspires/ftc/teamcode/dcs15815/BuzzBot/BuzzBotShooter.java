@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.dcs15815.BuzzBot;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -30,6 +32,11 @@ public class BuzzBotShooter extends DefenderBotSystem  {
         motorLift = hm.get(DcMotorEx.class, BuzzBotConfiguration.SHOOTER_MOTOR_LIFT_NAME);
         motorLeft.setDirection(BuzzBotConfiguration.SHOOTER_MOTOR_LEFT_DIRECTION);
         motorRight.setDirection(BuzzBotConfiguration.SHOOTER_MOTOR_RIGHT_DIRECTION);
+
+        // Calvin Christian noticed that we weren't setting our run mode!
+        motorLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        motorRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
         motorLift.setDirection(BuzzBotConfiguration.SHOOTER_MOTOR_LIFT_DIRECTION);
 
         gateServoLeft = hm.servo.get(BuzzBotConfiguration.SHOOTER_GATE_SERVO_LEFT_NAME);
@@ -59,6 +66,7 @@ public class BuzzBotShooter extends DefenderBotSystem  {
     public void turnOffLift() {
         motorLift.setPower(0);
     }
+
     public void changeShooterPower(double p) {
         currentShooterPower = Math.min(p, BuzzBotConfiguration.SHOOTER_MOTOR_POWER_MAX);
         turnOn();

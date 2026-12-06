@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
+package org.firstinspires.ftc.teamcode.dcs15815.opmodes.unused;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
@@ -9,31 +9,19 @@ import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotConfiguration;
 
 @Disabled
 @Autonomous(name = "MovingOpMode", group = "Samples")
-public class MovingAndLoatingZone extends LinearOpMode {
+public class MovingOpMode extends LinearOpMode {
 
     BuzzBot bot;
 
     @Override
     public void runOpMode() {
-
         bot = new BuzzBot(hardwareMap, BuzzBotConfiguration.class, telemetry);
 
         waitForStart();
 
         while (opModeIsActive()) {
 
-
-            bot.drivetrain.setPower(.5);
-
-            bot.drivetrain.sleep(1000);
-
-            sleep(2000);
-
-            bot.drivetrain.sleep(1000);
-
-
-
-
+            bot.drivetrain.sleep(2000);
 
         }
 
