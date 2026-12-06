@@ -1,25 +1,26 @@
-package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
+package org.firstinspires.ftc.teamcode.dcs15815.opmodes.unused;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBot;
-import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotConfiguration;
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotAutonomousOpMode;
 import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotShootState;
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotStateMachineAutonomousOpMode;
+import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DriveToPositionState;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.RunOnceState;
 
 @Disabled
 @Autonomous(name = "Sam's Why Are There So Many Autons", group = "Samples")
-public class SamWhyAreThereSoManyAutonsOpMode extends BuzzbotAutonomousOpMode {
+public class SamWhyAreThereSoManyAutonsOpMode extends BuzzBotStateMachineAutonomousOpMode {
 
     BuzzBot bot;
 
     @Override
     public void setup() {
 
-        sm
+        stateMachine
                 .setOpMode(this)
                 .setDebugging(true)
                 .startWithState(
@@ -34,7 +35,7 @@ public class SamWhyAreThereSoManyAutonsOpMode extends BuzzbotAutonomousOpMode {
                                 .setLabel("SHOOT PRELOAD")
                 ).andThen(
                         DriveToPositionState
-                                .where(-32, -69, -90)
+                                .where(new DefenderBotPosition(-32, -69, -90), 0)
                                 .setLabel("RED LOADING ZONE PARK")
                 );
 
