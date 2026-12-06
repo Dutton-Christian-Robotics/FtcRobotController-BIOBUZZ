@@ -3,13 +3,14 @@ package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotShootState;
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotStateMachineAutonomousOpMode;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderUtilities.DefenderAlliance;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DriveToPositionState;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.RunOnceState;
 
-@Autonomous(name = "Up Shoot Park", group = "Up", preselectTeleOp = "Driver Controlled")
-public class SamUpHiveShootParkPinpointStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonomousOpMode {
+@Autonomous(name = "Up: Shoot + Garden + Park (Sam)", group = "Up", preselectTeleOp = "Driver Controlled")
+public class SamUpHiveShootGardenParkPinpointStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonomousOpMode {
 
     @Override
     public void setup() {
@@ -73,9 +74,11 @@ public class SamUpHiveShootParkPinpointStateMachineAutonomousOpMode extends Buzz
                         DriveToPositionState
                                 .where(new DefenderBotPosition(-24, -51.5, 180), 0)
 
-
-
-                )
+                ).andThen(
+                        RunOnceState
+                           .make((() -> {
+                                bot.drivetrain.stopDriving();
+                           }))
 
                 );
 
