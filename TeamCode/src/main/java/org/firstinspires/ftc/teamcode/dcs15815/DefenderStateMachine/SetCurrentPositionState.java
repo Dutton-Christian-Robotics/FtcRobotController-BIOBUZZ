@@ -53,6 +53,14 @@ public class SetCurrentPositionState extends DefenderState {
 		ElapsedTime waitTimer = new ElapsedTime();
 		long waitTimeout = 4000;
 
+		if (stateMachine.isDebugging) {
+			if (stateLabel != null) {
+				stateMachine.opMode.telemetry.addData("Setting Position", "");
+			}
+			stateMachine.opMode.telemetry.update();
+		}
+
+
 		while (!bot.navigation.isPinpointReady() && waitTimer.milliseconds() < waitTimeout) {
 			// waiting! waiting!
 			stateMachine.opMode.sleep(100);
@@ -63,6 +71,7 @@ public class SetCurrentPositionState extends DefenderState {
 		} else {
 			throw new RuntimeException("Pinpoint was not ready before timeout to set position.");
 		}
+		isFinished = true;
 
 
 	}

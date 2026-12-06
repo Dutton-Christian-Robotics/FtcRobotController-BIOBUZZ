@@ -1,47 +1,46 @@
 package org.firstinspires.ftc.teamcode.dcs15815.BuzzBot;
 
 //import com.acmerobotics.roadrunner.geometry.Pose2d;
-import static com.qualcomm.robotcore.hardware.HardwareDevice.Manufacturer.GoBilda;
 
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-//import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import org.firstinspires.ftc.teamcode.dcs15815.GoBildaPinpointDriver;
-import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotConfiguration;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
-import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderUtilities.DefenderPresets;
+import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotSuperPosition;
+
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+
+//import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 
 public class BuzzBotConfiguration {
 
 	public static String colin_punction = "octothorpe";
 
 
-/* DRIVETRAIN -------------------------------------------------- */
+	/* DRIVETRAIN -------------------------------------------------- */
 
-	public static String DRIVETRAIN_MOTOR_BACK_LEFT_NAME = "drivetrain_motor_back_left"; //
-	public static String DRIVETRAIN_MOTOR_FRONT_LEFT_NAME = "drivetrain_motor_front_left"; //
-	public static String DRIVETRAIN_MOTOR_FRONT_RIGHT_NAME = "drivetrain_motor_front_right"; //
-	public static String DRIVETRAIN_MOTOR_BACK_RIGHT_NAME = "drivetrain_motor_back_right"; //
+	public static String DRIVETRAIN_MOTOR_BACK_LEFT_NAME = "back_left_motor"; //
+	public static String DRIVETRAIN_MOTOR_FRONT_LEFT_NAME = "front_left_motor"; //
+	public static String DRIVETRAIN_MOTOR_FRONT_RIGHT_NAME = "front_right_motor"; //
+	public static String DRIVETRAIN_MOTOR_BACK_RIGHT_NAME = "back_right_motor"; //
 
-	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_BACK_LEFT_DIRECTION = DcMotorSimple.Direction.FORWARD;
-	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_FRONT_LEFT_DIRECTION = DcMotorSimple.Direction.FORWARD;
-	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_FRONT_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
-	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
+	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_BACK_LEFT_DIRECTION = DcMotorSimple.Direction.REVERSE;
+	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_FRONT_LEFT_DIRECTION = DcMotorSimple.Direction.REVERSE;
+	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_FRONT_RIGHT_DIRECTION = DcMotorSimple.Direction.FORWARD;
+	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.FORWARD;
 
 	public static double DRIVETRAIN_POWER_MAX = 1;
 	public static int DRIVETRAIN_MAX_TICKS_PER_SECOND = 2800;
 
 
-/* INTAKE ---------------------------------------------------------- */
+	/* INTAKE ---------------------------------------------------------- */
 
 	public static String INTAKE_MOTOR_NAME = "intake_motor";
 	public static DcMotorSimple.Direction INTAKE_MOTOR_DIRECTION = DcMotorSimple.Direction.FORWARD;
 	public static double INTAKE_MOTOR_POWER_MAX = 1;
 	public static double INTAKE_MOTOR_POWER_FLOWER = 0.5;
 
-/* PROBOSCIS ---------------------------------------------------------- */
+	/* PROBOSCIS ---------------------------------------------------------- */
 
 	public static double PROBOSCIS_SERVO_POWER_MAX = 1;
 	public static String PROBOSCIS_SERVO_LEFT_NAME = "proboscis_servo_left";
@@ -50,7 +49,7 @@ public class BuzzBotConfiguration {
 	public static double PROBOSCIS_SERVO_RIGHT_DIRECTION = 1;
 
 
-/* SHOOTER ---------------------------------------------------------- */
+	/* SHOOTER ---------------------------------------------------------- */
 
 
 	public static String SHOOTER_MOTOR_LEFT_NAME = "shooter_motor_left";
@@ -61,7 +60,7 @@ public class BuzzBotConfiguration {
 
 	public static DcMotorSimple.Direction SHOOTER_MOTOR_LIFT_DIRECTION = DcMotorSimple.Direction.REVERSE;
 
-//		public static double SHOOTER_MOTOR_POWER_START = 0.95;
+	//		public static double SHOOTER_MOTOR_POWER_START = 0.95;
 	public static double SHOOTER_MOTOR_POWER_START = .89;
 	public static double SHOOTER_MOTOR_POWER_POLLEN = 0.9;
 	public static double SHOOTER_MOTOR_POWER_NECTAR = 1;
@@ -102,18 +101,18 @@ public class BuzzBotConfiguration {
 	public static String VISION_WEBCAM1_NAME = "Webcam 1";
 
 
-/* GAMEPADS -------------------------------------------------------- */
+	/* GAMEPADS -------------------------------------------------------- */
 
 	public static double GAMEPAD1_RIGHT_STICK_X_CURVE = 4;
 	public static double GAMEPAD1_RIGHT_STICK_X_MAX = 1;
 
 
-/* EFFECTS -------------------------------------------------------- */
+	/* EFFECTS -------------------------------------------------------- */
 
 	public static String EFFECTS_LEDS_NAME = "effects_leds"; // Control Hub, Servo 5
 
 
-/* NAVIGATION -------------------------------------------------------- */
+	/* NAVIGATION -------------------------------------------------------- */
 
 	public static double NAVIGATION_TOLERANCE = 1.0;
 
@@ -150,16 +149,33 @@ public class BuzzBotConfiguration {
 
 	public static long NAVIGATION_SETTLING_TIME = 400; //was 500
 
-/* PRESETS -------------------------------------------------------- */
+	/* PRESETS -------------------------------------------------------- */
 
-/* ALL AUTONOMOUS -------------------------------------------------------- */
+	/* ALL AUTONOMOUS -------------------------------------------------------- */
 	public static double DRIVETRAIN_POWER_MAX_AUTONOMOUS = 0.6;
 	public static long SHOOTER_SHOOT_TIME_AUTONOMOUS = 3000;
 	public static long VISION_WAIT_FOR_READY_TIME_AUTONOMOUS = 3000;
 	public static long VISION_WAIT_FOR_HIVE_TIP_TIME_AUTONOMOUS = 15000;
 	public static long SHOOTER_WAIT_FOR_TIP_TO_FINISH_TIME_AUTONOMOUS = 3000;
 
-/* METHODS -------------------------------------------------------- */
+	public static DefenderBotPosition RED_UP_START = DefenderBotPosition.where(70, -16, 0);
+	public static DefenderBotPosition RED_UP_PARK = DefenderBotPosition.where(-18, -54, 0);
+
+	public static DefenderBotPosition BLUE_UP_START = DefenderBotPosition.where(-68, 13, -180);
+	public static DefenderBotPosition BLUE_UP_PARK = DefenderBotPosition.where(15, 59, -180);
+
+	public static DefenderBotSuperPosition UP_START = DefenderBotSuperPosition
+		   .whereRedPositionIs(RED_UP_START)
+		   .andBluePositionIs(BLUE_UP_START)
+		   .andFallbackPositionIs(new DefenderBotPosition(0, 0, 0));
+
+	public static DefenderBotSuperPosition UP_PARK = DefenderBotSuperPosition
+		   .whereRedPositionIs(RED_UP_PARK)
+		   .andBluePositionIs(BLUE_UP_PARK)
+		   .andFallbackPositionIs(new DefenderBotPosition(0, 0, 0));
+
+
+	/* METHODS -------------------------------------------------------- */
 
 	public BuzzBotConfiguration() {
 		super();

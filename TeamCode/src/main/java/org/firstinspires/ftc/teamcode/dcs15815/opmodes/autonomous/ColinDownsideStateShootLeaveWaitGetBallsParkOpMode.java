@@ -1,14 +1,21 @@
 package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotShootState;
-import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotMotion;
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotStateMachineAutonomousOpMode;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DriveToPositionState;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.RunOnceState;
-import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.TimedDriveState;
 
+// This opmode was disabled on 2026-12-04 because it had not yet been fully tested
+// and was not ready for the West Michigan League Tournament on 2026-12-05.
+// Work on this should resume after the competition.
+// Also, the name of this opmode should be renamed as it does not match
+// what is happening in the opmode (e.g. up vs down)
+
+@Disabled
 @Autonomous(name = "UP Test: Shoot + Park (Colin State)", group = "Up", preselectTeleOp = "Driver Controlled")
 public class ColinDownsideStateShootLeaveWaitGetBallsParkOpMode extends BuzzBotStateMachineAutonomousOpMode {
 
