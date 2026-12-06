@@ -36,6 +36,11 @@ public class DefenderBotPosition {
         this.type = PositionType.ABSOLUTE;
     }
 
+    public static DefenderBotPosition where(double x, double y, double h) {
+        return new DefenderBotPosition(x, y, h);
+
+    }
+
     public double getX() {
         return x;
     }

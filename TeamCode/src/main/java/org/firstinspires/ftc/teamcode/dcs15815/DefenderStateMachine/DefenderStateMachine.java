@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine;
 
 
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotAutonomousOpMode;
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotConfiguration;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBot;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
-import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotAutonomousOpMode;
+import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotSuperPosition;
 
 import java.util.ArrayList;
 
@@ -59,9 +61,43 @@ public class DefenderStateMachine {
 		return this;
 	}
 
+
+	public DefenderStateMachine setStartingSuperPosition(String configName) {
+		DefenderBotSuperPosition p;
+		try {
+			p = (DefenderBotSuperPosition) BuzzBotConfiguration.class.getField(configName).get(BuzzBotConfiguration.class);
+			this.setStartingPosition(p.collapse());
+		} catch (Exception e) {
+			System.out.println("Could not find that superposition.");
+		}
+		return this;
+	}
+
+	public DefenderStateMachine setStartingPosition(String configName) {
+		DefenderBotPosition p;
+		try {
+			p = (DefenderBotPosition) BuzzBotConfiguration.class.getField(configName).get(BuzzBotConfiguration.class);
+			this.setStartingPosition(p);
+		} catch (Exception e) {
+			System.out.println("Could not find that position.");
+		}
+		return this;
+	}
+
+	public DefenderStateMachine setStartingPosition(DefenderBotSuperPosition p) {
+		setStartingPosition(p.collapse());
+		return this;
+	}
+
+
 	public DefenderStateMachine setStartingPosition(DefenderBotPosition position) {
 		if (bot != null) {
-			initStates.add(SetCurrentPositionState.where(position).setLabel("SETTING STARTING POSITION"));
+			initStates.add(
+				   SetCurrentPositionState
+						 .where(position)
+						 .setStateMachine(this)
+						 .setLabel("SETTING STARTING POSITION")
+			);
 		} else {
 			throw new RuntimeException("State machine has no bot. Cannot set starting position without a bot.");
 		}

@@ -1,23 +1,22 @@
 package org.firstinspires.ftc.teamcode.dcs15815.BuzzBot;
 
 //import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import org.firstinspires.ftc.teamcode.dcs15815.GoBildaPinpointDriver;
+
+import static org.firstinspires.ftc.robotcore.external.navigation.AngleUnit.DEGREES;
+import static org.firstinspires.ftc.robotcore.external.navigation.AngleUnit.RADIANS;
+import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.INCH;
+import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM;
+
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotConfiguration;
-import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotMecanumDrivetrain;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBot;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotSystem;
-
-import static org.firstinspires.ftc.robotcore.external.navigation.AngleUnit.DEGREES;
-import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.INCH;
-import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.MM;
-import static org.firstinspires.ftc.robotcore.external.navigation.AngleUnit.RADIANS;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 
 public class BuzzBotNavigation extends DefenderBotSystem {
 
@@ -229,6 +228,13 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 		}
 		if (direction == Direction.h) {
 			double hError = targetPosition.getHeading(AngleUnit.RADIANS) - currentPosition.getHeading(AngleUnit.RADIANS);
+
+			while (hError >= Math.PI) {
+				hError -= 2 * Math.PI;
+			}
+			while (hError <= -1 * Math.PI) {
+				hError += 2 * Math.PI;
+			}
 			totalError += hError;
 			return hPID.calculateAxisPID(hError, yawPGain, yawDGain, yawAccel, PIDTimer.seconds());
 		}
