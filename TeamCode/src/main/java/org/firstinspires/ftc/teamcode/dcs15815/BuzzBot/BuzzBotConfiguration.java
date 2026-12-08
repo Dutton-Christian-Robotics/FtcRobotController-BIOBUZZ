@@ -19,19 +19,32 @@ public class BuzzBotConfiguration {
 
 	/* DRIVETRAIN -------------------------------------------------- */
 
-	public static String DRIVETRAIN_MOTOR_BACK_LEFT_NAME = "back_left_motor"; //
-	public static String DRIVETRAIN_MOTOR_FRONT_LEFT_NAME = "front_left_motor"; //
-	public static String DRIVETRAIN_MOTOR_FRONT_RIGHT_NAME = "front_right_motor"; //
-	public static String DRIVETRAIN_MOTOR_BACK_RIGHT_NAME = "back_right_motor"; //
+	public static String DRIVETRAIN_MOTOR_BACK_LEFT_NAME = "drivetrain_motor_back_left";
+	public static String DRIVETRAIN_MOTOR_FRONT_LEFT_NAME = "drivetrain_motor_front_left";
+	public static String DRIVETRAIN_MOTOR_FRONT_RIGHT_NAME = "drivetrain_motor_front_right";
+	public static String DRIVETRAIN_MOTOR_BACK_RIGHT_NAME = "drivetrain_motor_back_right";
 
-	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_BACK_LEFT_DIRECTION = DcMotorSimple.Direction.REVERSE;
-	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_FRONT_LEFT_DIRECTION = DcMotorSimple.Direction.REVERSE;
-	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_FRONT_RIGHT_DIRECTION = DcMotorSimple.Direction.FORWARD;
-	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.FORWARD;
+	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_BACK_LEFT_DIRECTION = DcMotorSimple.Direction.FORWARD;
+	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_FRONT_LEFT_DIRECTION = DcMotorSimple.Direction.FORWARD;
+	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_FRONT_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
+	public static DcMotorSimple.Direction DRIVETRAIN_MOTOR_BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
 
 	public static double DRIVETRAIN_POWER_MAX = 1;
 	public static int DRIVETRAIN_MAX_TICKS_PER_SECOND = 2800;
 
+	/* PID Coefficients -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   - */
+
+	public static double DRIVETRAIN_AUTON_XPID_KP = 0.008;
+	public static double DRIVETRAIN_AUTON_XPID_KD = 0.00001;
+	public static double DRIVETRAIN_AUTON_XPID_ACCEL = 10;
+
+	public static double DRIVETRAIN_AUTON_YPID_KP = 0.008;
+	public static double DRIVETRAIN_AUTON_YPID_KD = 0.00001;
+	public static double DRIVETRAIN_AUTON_YPID_ACCEL = 10;
+
+	public static double DRIVETRAIN_AUTON_HPID_KP = 5;
+	public static double DRIVETRAIN_AUTON_HPID_KD = 0;
+	public static double DRIVETRAIN_AUTON_HPID_ACCEL = 20;
 
 	/* INTAKE ---------------------------------------------------------- */
 
@@ -152,6 +165,7 @@ public class BuzzBotConfiguration {
 	/* PRESETS -------------------------------------------------------- */
 
 	/* ALL AUTONOMOUS -------------------------------------------------------- */
+
 	public static double DRIVETRAIN_POWER_MAX_AUTONOMOUS = 0.6;
 	public static long SHOOTER_SHOOT_TIME_AUTONOMOUS = 3000;
 	public static long VISION_WAIT_FOR_READY_TIME_AUTONOMOUS = 3000;
