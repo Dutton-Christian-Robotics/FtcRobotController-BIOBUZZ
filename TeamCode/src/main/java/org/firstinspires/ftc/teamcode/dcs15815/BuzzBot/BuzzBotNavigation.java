@@ -51,9 +51,22 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 	private ElapsedTime holdTimer = new ElapsedTime();
 	private final ElapsedTime PIDTimer = new ElapsedTime();
 
-	private final PIDLoop xPID = new PIDLoop();
-	private final PIDLoop yPID = new PIDLoop();
-	private final PIDLoop hPID = new PIDLoop();
+	private final PIDLoop xPID = new PIDLoop(
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_XPID_KP,
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_XPID_KD,
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_XPID_ACCEL
+	);
+	private final PIDLoop yPID = new PIDLoop(
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_YPID_KP,
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_YPID_KD,
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_YPID_ACCEL
+	);
+
+	private final PIDLoop hPID = new PIDLoop(
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_HPID_KP,
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_HPID_KD,
+		   BuzzBotConfiguration.DRIVETRAIN_AUTON_HPID_ACCEL
+	);
 
 	public double totalError = 0;
 
@@ -179,11 +192,6 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 		bot.telemetry.addData("target y", targetPosition.getY(INCH));
 		bot.telemetry.addData("target h", targetPosition.getHeading(DEGREES));
 
-       /* ----------------------------------------------------------------------------------------
-		  X: + = forward, - = backward
-	       Y: + = left, - = right
-            H: + = ccw, - = cw
-         ---------------------------------------------------------------------------------------- */
 //        bot.telemetry.addData("x out", xOutput);
 //        bot.telemetry.addData("y out", yOutput);
 //        bot.telemetry.addData("h out", hOutput);
@@ -219,12 +227,15 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 		if (direction == Direction.x) {
 			double xError = targetPosition.getX(MM) - currentPosition.getX(MM);
 			totalError += xError;
-			return xPID.calculateAxisPID(xError, pGain, dGain, accel, PIDTimer.seconds());
+//			return xPID.calculateAxisPID(xError, pGain, dGain, accel, PIDTimer.seconds());
+			return xPID.calculateAxisPID(xError, PIDTimer.seconds());
 		}
+
 		if (direction == Direction.y) {
 			double yError = targetPosition.getY(MM) - currentPosition.getY(MM);
 			totalError += yError;
-			return yPID.calculateAxisPID(yError, pGain, dGain, accel, PIDTimer.seconds());
+//			return yPID.calculateAxisPID(yError, pGain, dGain, accel, PIDTimer.seconds());
+			return yPID.calculateAxisPID(yError, PIDTimer.seconds());
 		}
 		if (direction == Direction.h) {
 			double hError = targetPosition.getHeading(AngleUnit.RADIANS) - currentPosition.getHeading(AngleUnit.RADIANS);
@@ -236,7 +247,8 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 				hError += 2 * Math.PI;
 			}
 			totalError += hError;
-			return hPID.calculateAxisPID(hError, yawPGain, yawDGain, yawAccel, PIDTimer.seconds());
+//			return hPID.calculateAxisPID(hError, yawPGain, yawDGain, yawAccel, PIDTimer.seconds());
+			return hPID.calculateAxisPID(hError, PIDTimer.seconds());
 		}
 		return 0;
 	}
@@ -282,30 +294,55 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 }
 
 class PIDLoop{
+	double kp;
+	double kd;
+	double accel;
+
 	private double previousError;
 	private double previousTime;
 	private double previousOutput;
 
 	private double errorR;
 
-	public double calculateAxisPID(double error, double pGain, double dGain, double accel, double currentTime) {
-		double p = error * pGain;
-		double cycleTime = currentTime - previousTime;
-		double d = dGain * (previousError - error) / (cycleTime);
-		double output = p + d;
-		double dV = cycleTime * accel;
+	public PIDLoop(double p, double d, double a) {
+		kp = p;
+		kd = d;
+		accel = a;
+	}
 
+	public double calculateAxisPID(double error, double currentTime) {
+		return calculateAxisPID(error, kp, kd, accel, currentTime);
+	}
+
+	// Note that technically this is a PD controller, not a PID controller
+	public double calculateAxisPID(double error, double pGain, double dGain, double accel, double currentTime) {
+
+		// Calculate time difference between this and last function call
+		double cycleTime = currentTime - previousTime;
+
+		// Calculate proportional component: big difference = big push
+		double p = error * pGain;
+
+		// Calculate derivative component: if error is shrinking rapidly, work to prevent overshoot
+		double d = dGain * (previousError - error) / (cycleTime);
+
+
+		// Clamp / normalize output since we can never give more than +/- 1
+		double output = p + d;
 		double max = Math.abs(output);
 		if (max > 1.0) {
 			output /= max;
 		}
 
+		// Prevent jerky changes by limiting the amount of acceleration allowed
+		double dV = cycleTime * accel;
 		if ((output - previousOutput) > dV) {
 			output = previousOutput + dV;
 		} else if ((output - previousOutput) < -dV) {
 			output = previousOutput - dV;
 		}
 
+		// Save previous values for the next loop
 		previousOutput = output;
 		previousError  = error;
 		previousTime   = currentTime;

@@ -51,7 +51,7 @@ public class SetCurrentPositionState extends DefenderState {
 	public void run() {
 		BuzzBot bot = (BuzzBot) stateMachine.bot;
 		ElapsedTime waitTimer = new ElapsedTime();
-		long waitTimeout = 4000;
+		long waitTimeout = 5000;
 
 		if (stateMachine.isDebugging) {
 			if (stateLabel != null) {
@@ -63,6 +63,8 @@ public class SetCurrentPositionState extends DefenderState {
 
 		while (!bot.navigation.isPinpointReady() && waitTimer.milliseconds() < waitTimeout) {
 			// waiting! waiting!
+			stateMachine.opMode.telemetry.addData("Pinpoint:", bot.navigation.getPinpointStatus());
+			stateMachine.opMode.telemetry.update();
 			stateMachine.opMode.sleep(100);
 		}
 
