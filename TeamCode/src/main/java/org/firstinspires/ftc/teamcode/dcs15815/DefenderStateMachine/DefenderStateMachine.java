@@ -66,7 +66,7 @@ public class DefenderStateMachine {
 		DefenderBotSuperPosition p;
 		try {
 			p = (DefenderBotSuperPosition) BuzzBotConfiguration.class.getField(configName).get(BuzzBotConfiguration.class);
-			this.setStartingPosition(p.collapse());
+			setStartingPosition(p);
 		} catch (Exception e) {
 			System.out.println("Could not find that superposition.");
 		}
@@ -77,7 +77,7 @@ public class DefenderStateMachine {
 		DefenderBotPosition p;
 		try {
 			p = (DefenderBotPosition) BuzzBotConfiguration.class.getField(configName).get(BuzzBotConfiguration.class);
-			this.setStartingPosition(p);
+			setStartingPosition(p);
 		} catch (Exception e) {
 			System.out.println("Could not find that position.");
 		}
@@ -93,10 +93,10 @@ public class DefenderStateMachine {
 	public DefenderStateMachine setStartingPosition(DefenderBotPosition position) {
 		if (bot != null) {
 			initStates.add(
-				   SetCurrentPositionState
-						 .where(position)
-						 .setStateMachine(this)
-						 .setLabel("SETTING STARTING POSITION")
+			   SetCurrentPositionState
+				 .where(position)
+				 .setStateMachine(this)
+				 .setLabel("SETTING STARTING POSITION")
 			);
 		} else {
 			throw new RuntimeException("State machine has no bot. Cannot set starting position without a bot.");

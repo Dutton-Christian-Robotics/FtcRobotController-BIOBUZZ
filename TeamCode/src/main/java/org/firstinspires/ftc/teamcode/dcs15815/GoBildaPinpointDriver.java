@@ -573,7 +573,7 @@ public class GoBildaPinpointDriver extends I2cDeviceSynchDevice<I2cDeviceSynchSi
      * If values less than 900, or more than 2000 are commonly seen here, there may be something wrong with your device. Please reach out to tech@gobilda.com
      * @return Pinpoint Frequency in Hz (loops per second),
      */
-    public double getFrequency(){
+    public double getFrequency() {
         if (loopTime != 0){
             return 1000000.0/loopTime;
         }

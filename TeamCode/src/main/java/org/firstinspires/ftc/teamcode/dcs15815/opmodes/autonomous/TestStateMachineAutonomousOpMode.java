@@ -1,13 +1,15 @@
-package org.firstinspires.ftc.teamcode.opmodes.autonomous;
+package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotConfiguration;
 import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotShootState;
 import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotStateMachineAutonomousOpMode;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderBot.DefenderBotPosition;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderUtilities.DefenderAlliance;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DriveToPositionState;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DriveToSuperPositionState;
+import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.RunOnceState;
 
 @Autonomous(name = "UP Test: Shoot + Park", group = "TEST")
 public class TestStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonomousOpMode {
@@ -16,7 +18,7 @@ public class TestStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonom
     public void setup() {
 
         startingSide = StartingSide.UP;
-        DefenderAlliance.getInstance().setColor(DefenderAlliance.Color.BLUE);
+        DefenderAlliance.getInstance().setColor(DefenderAlliance.Color.RED);
 
         stateMachine
                 .setDebugging(true)
@@ -24,22 +26,22 @@ public class TestStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonom
                 .setOpMode(this)
 
 // This is the cleanest way to set a starting position
-                .setStartingSuperPosition("UP_START")
+//                .setStartingSuperPosition("UP_START")
 
 // Here's how to use a SetCurrentPositionState
-//            .startWithState(
+            .startWithState(
 //                SetCurrentPositionState
 //                    .where(new DefenderBotPosition(95, -18, 0))
 //                    .setLabel("START")
 
 // Here's how to use a RunOnceState to set current position
-//                RunOnceState
-//                    .make(() -> {
-//                        bot.navigation.setPosition(new DefenderBotPosition(95, -18, 0));
-//                    })
-//                    .setLabel("START")
-//            ).andThen(
-                .startWithState(
+                RunOnceState
+                    .make(() -> {
+                        bot.navigation.setPosition(BuzzBotConfiguration.UP_START.collapse());
+                    })
+                    .setLabel("START")
+            ).andThen(
+//                .startWithState(
                         BuzzBotShootState
                                 .make()
                                 .setLabel("SHOOT THE PRELOADS")
