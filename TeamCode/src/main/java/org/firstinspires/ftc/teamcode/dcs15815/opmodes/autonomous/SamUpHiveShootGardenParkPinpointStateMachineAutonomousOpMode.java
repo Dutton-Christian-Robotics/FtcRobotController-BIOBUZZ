@@ -72,7 +72,7 @@ public class SamUpHiveShootGardenParkPinpointStateMachineAutonomousOpMode extend
                                 .setLabel("TURN TO GO PARK")
                 ).andThen(
                         DriveToPositionState
-                                .where(new DefenderBotPosition(-24, -51.5, 180), 0)
+                                .where(new DefenderBotPosition(-24, -53, 180), 0)
 
                 ).andThen(
                         RunOnceState

@@ -178,6 +178,11 @@ public class BuzzBotConfiguration {
 	public static DefenderBotPosition BLUE_UP_START = DefenderBotPosition.where(-68, 13, -180);
 	public static DefenderBotPosition BLUE_UP_PARK = DefenderBotPosition.where(15, 59, -180);
 
+	public static DefenderBotPosition RED_GARDEN = DefenderBotPosition.where(63.5, -69, 90);
+	public static DefenderBotPosition BLUE_GARDEN = DefenderBotPosition.where(-63.5, 69, -90);
+
+	public static DefenderBotPosition RED_DOWN_HIVE = DefenderBotPosition.where(-69, -11, 0);
+	public static DefenderBotPosition BLUE_DOWN_HIVE = DefenderBotPosition.where(69, 11, 180);
 	public static DefenderBotSuperPosition UP_START = DefenderBotSuperPosition
 		   .whereRedPositionIs(RED_UP_START)
 		   .andBluePositionIs(BLUE_UP_START)
