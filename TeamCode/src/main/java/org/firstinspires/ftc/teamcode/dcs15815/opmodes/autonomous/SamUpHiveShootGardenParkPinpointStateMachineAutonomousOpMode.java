@@ -17,6 +17,48 @@ public class SamUpHiveShootGardenParkPinpointStateMachineAutonomousOpMode extend
 
         startingSide = StartingSide.UP;
 
+        DefenderBotPosition p1;
+        DefenderBotPosition p2;
+        DefenderBotPosition p3;
+        DefenderBotPosition p4;
+        DefenderBotPosition p5;
+        DefenderBotPosition p6;
+
+        if (DefenderAlliance.getInstance().isRed()) {
+            p1 = new DefenderBotPosition(61, -15.5, 0);
+            //start position
+            p2 = new DefenderBotPosition(54, -12, 0);
+            //move away from wall
+            p3 = new DefenderBotPosition(54, -12, -90);
+            //turn
+            p4 = new DefenderBotPosition(63.5, -63, -90);
+            //garden
+            p5 = new DefenderBotPosition(60, -51.5, 180);
+            //prepare to park
+            p6 = new DefenderBotPosition(-24, -51.5, 180);
+            //park
+        } else if (DefenderAlliance.getInstance().isBlue()) {
+            p1 = new DefenderBotPosition(-61, 15.5, 180);
+            //start position
+            p2 = new DefenderBotPosition(-54, 12, 180);
+            //move away from wall
+            p3 = new DefenderBotPosition(-54, 12, 90);
+            //turn
+            p4 = new DefenderBotPosition(-63.5, 63, 90);
+            //garden
+            p5 = new DefenderBotPosition(-60, 51.5, 0);
+            //prepare to park
+            p6 = new DefenderBotPosition(24, 51.5, 0);
+            //park
+        } else {
+            p1 = new DefenderBotPosition(0, 0, 0);
+            p2 = new DefenderBotPosition(0, 0, 0);
+            p3 = new DefenderBotPosition(0, 0, 0);
+            p4 = new DefenderBotPosition(0, 0, 0);
+            p5 = new DefenderBotPosition(0, 0, 0);
+            p6 = new DefenderBotPosition(0, 0, 0);
+        }
+
         stateMachine
 //            .setDebugging(true)
                 .setBot(bot)
@@ -26,9 +68,9 @@ public class SamUpHiveShootGardenParkPinpointStateMachineAutonomousOpMode extend
                             .make(() -> {
                                 DefenderBotPosition startPosition;
                                 if (DefenderAlliance.getInstance().isRed()) {
-                                    startPosition =  new DefenderBotPosition(69, -12, 0);
+                                    startPosition =  p1;
                                 } else if (DefenderAlliance.getInstance().isBlue()) {
-                                    startPosition =  new DefenderBotPosition(-69, 12, 180); // blue position
+                                    startPosition = p1;
                                 } else {
                                     // Really really hope this is never true
                                     startPosition =  new DefenderBotPosition(0, 0, 0);
@@ -44,19 +86,15 @@ public class SamUpHiveShootGardenParkPinpointStateMachineAutonomousOpMode extend
                                 .setLabel("SHOOT THE PRELOADS")
                 ).andThen(
                         DriveToPositionState
-                                .where(new DefenderBotPosition(60, -12, 0), 0)
+                                .where(p2, 0)
                                 .setLabel("MOVE AWAY FROM WALL")
                 ).andThen(
                         DriveToPositionState
-                                .where(new DefenderBotPosition(60, -12, -90), 0)
+                                .where(p3, 0)
                                 .setLabel("TURN")
                 ).andThen(
                         DriveToPositionState
-                                .where(new DefenderBotPosition(63.5, -12, -90), 0)
-                                .setLabel("STRAFE BACK TO WALL")
-                ).andThen(
-                        DriveToPositionState
-                                .where(new DefenderBotPosition(63.5, -69, -90), 0)
+                                .where(p4, 0)
                                 .setBeforeStart(() -> {
                                     bot.intake.turnOn();
                                     sleep(350);
@@ -68,11 +106,11 @@ public class SamUpHiveShootGardenParkPinpointStateMachineAutonomousOpMode extend
                 //Maybe we want to go shoot before parking, I don't really know
                 ).andThen(
                         DriveToPositionState
-                                .where(new DefenderBotPosition(60, -51.5, 180), 0)
+                                .where(p5, 0)
                                 .setLabel("TURN TO GO PARK")
                 ).andThen(
                         DriveToPositionState
-                                .where(new DefenderBotPosition(-24, -53, 180), 0)
+                                .where(p6, 0)
 
                 ).andThen(
                         RunOnceState
