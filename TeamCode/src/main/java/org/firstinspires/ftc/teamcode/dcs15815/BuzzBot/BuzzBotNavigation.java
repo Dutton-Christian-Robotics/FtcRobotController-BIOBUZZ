@@ -36,7 +36,8 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 		IN_BOUNDS
 	}
 
-	private static double xyTolerance = 8;
+	private static double xyTolerance = 16;
+//	private static double xyTolerance = 16;
 	//    private static double yawTolerance = 0.0349066; // this is 2º
 	private static double yawTolerance = 0.0698131701; // 4º
 
@@ -84,9 +85,16 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 
 		pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, BuzzBotConfiguration.NAVIGATION_PINPOINT_NAME);
 
-		pinpoint.setOffsets(BuzzBotConfiguration.NAVIGATION_PINPOINT_OFFSET_X, BuzzBotConfiguration.NAVIGATION_PINPOINT_OFFSET_Y, BuzzBotConfiguration.NAVIGATION_PINPOINT_OFFSET_DISTANCEUNIT);
+		pinpoint.setOffsets(
+			   BuzzBotConfiguration.NAVIGATION_PINPOINT_OFFSET_X,
+			   BuzzBotConfiguration.NAVIGATION_PINPOINT_OFFSET_Y,
+			   BuzzBotConfiguration.NAVIGATION_PINPOINT_OFFSET_DISTANCEUNIT
+		);
 		pinpoint.setEncoderResolution(BuzzBotConfiguration.NAVIGATION_POD_TYPE);
-		pinpoint.setEncoderDirections(BuzzBotConfiguration.NAVIGATION_PINPOINT_ENCODERDIRECTION_X, BuzzBotConfiguration.NAVIGATION_PINPOINT_ENCODERDIRECTION_Y);
+		pinpoint.setEncoderDirections(
+			   BuzzBotConfiguration.NAVIGATION_PINPOINT_ENCODERDIRECTION_X,
+			   BuzzBotConfiguration.NAVIGATION_PINPOINT_ENCODERDIRECTION_Y
+		);
 
 		pinpoint.resetPosAndIMU();
 	}
@@ -95,19 +103,19 @@ public class BuzzBotNavigation extends DefenderBotSystem {
 		return pinpoint.getPosition();
 	}
 
-	public void setXYCoefficients(double p, double d, double acceleration, DistanceUnit unit, double tolerance){
-		pGain = p;
-		dGain = d;
-		accel = acceleration;
-		xyTolerance = unit.toMm(tolerance);
-	}
-
-	public void setYawCoefficients(double p, double d, double acceleration, AngleUnit unit, double tolerance){
-		yawPGain = p;
-		yawDGain = d;
-		yawAccel = acceleration;
-		yawTolerance = unit.toRadians(tolerance);
-	}
+//	public void setXYCoefficients(double p, double d, double acceleration, DistanceUnit unit, double tolerance){
+//		pGain = p;
+//		dGain = d;
+//		accel = acceleration;
+//		xyTolerance = unit.toMm(tolerance);
+//	}
+//
+//	public void setYawCoefficients(double p, double d, double acceleration, AngleUnit unit, double tolerance){
+//		yawPGain = p;
+//		yawDGain = d;
+//		yawAccel = acceleration;
+//		yawTolerance = unit.toRadians(tolerance);
+//	}
 
 	public boolean isPinpointReady() {
 		return getPinpointStatus() == GoBildaPinpointDriver.DeviceStatus.READY;

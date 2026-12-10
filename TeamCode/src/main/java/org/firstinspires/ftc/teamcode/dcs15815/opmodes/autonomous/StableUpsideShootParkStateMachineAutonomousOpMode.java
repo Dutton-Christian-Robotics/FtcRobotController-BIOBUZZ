@@ -33,21 +33,16 @@ public class StableUpsideShootParkStateMachineAutonomousOpMode extends BuzzBotSt
                     .setLabel("MOVE AWAY FROM THE WALL")
             ).andThen(
                 TimedDriveState
-                    .moving(DefenderBotMotion.make(0, -0.6, 0), 1300)
+                    .moving(DefenderBotMotion.make(0, 0.6, 0), 1300)
                     .setLabel("STRAFE")
             ).andThen(
                 TimedDriveState
-                    .moving(DefenderBotMotion.make(-0.4, 0, 0), 2500)
-//                    .moving(DefenderBotMotion.make(0, -.6, 0), 1300)
-                    .setLabel("STRAFE")
-            ).andThen(
-                TimedDriveState
-                    .moving(DefenderBotMotion.make(-0.40, 0, 0), 2450)
+                    .moving(DefenderBotMotion.make(-0.40, 0, 0), 2600)
                     .setLabel("GO PARK")
             ).andThen(
                 TimedDriveState
 //                    .moving(DefenderBotMotion.make(0, 0.2, 0), 500)
-                    .moving(DefenderBotMotion.make(0, -0.2, 0), 1100)
+                    .moving(DefenderBotMotion.make(0, -0.48, 0), 250)
                     .setLabel("SAFETY STRAFE")
             );
     }

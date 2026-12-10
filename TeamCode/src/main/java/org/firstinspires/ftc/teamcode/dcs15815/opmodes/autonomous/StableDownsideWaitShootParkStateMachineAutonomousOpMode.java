@@ -34,7 +34,7 @@ public class StableDownsideWaitShootParkStateMachineAutonomousOpMode extends Buz
                     .setLabel("MOVE AWAY FROM THE WALL")
             ).andThen(
                 TimedDriveState
-                    .moving(DefenderBotMotion.make(0, -.6, 0), 1700)
+                    .moving(DefenderBotMotion.make(0, -.6, 0), 1590)
 //                        .moving(DefenderBotMotion.make(0, .6, 0), 1800)
                     .setLabel("STRAFE")
             );

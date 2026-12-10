@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.dcs15815.opmodes.autonomous;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotConfiguration;
 import org.firstinspires.ftc.teamcode.dcs15815.BuzzBot.BuzzBotShootState;
@@ -11,6 +12,7 @@ import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DriveToPosit
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.DriveToSuperPositionState;
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderStateMachine.RunOnceState;
 
+@Disabled
 @Autonomous(name = "UP Test: Shoot + Park", group = "TEST")
 public class TestStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonomousOpMode {
 
@@ -37,7 +39,7 @@ public class TestStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonom
 // Here's how to use a RunOnceState to set current position
                 RunOnceState
                     .make(() -> {
-                        bot.navigation.setPosition(BuzzBotConfiguration.UP_START.collapse());
+                        bot.navigation.setPosition(DefenderBotPosition.where(70, -13, 0));
                     })
                     .setLabel("START")
             ).andThen(
@@ -50,9 +52,17 @@ public class TestStateMachineAutonomousOpMode extends BuzzBotStateMachineAutonom
 //                    .where(new DefenderBotPosition(64, -42, 0), 0)
 //                    .setLabel("LEAVE THE WALL")
                 ).andThen(
-                        DriveToSuperPositionState
-                                .where("UP_PARK", 0)
+                    DriveToPositionState
+                        .where(DefenderBotPosition.where(50, -49, 0), 0)
+                        .setLabel("SIDEWAYS")
+
+                ).andThen(
+                        DriveToPositionState
+                                .where(DefenderBotPosition.where(-18, -56, 0), 0)
                                 .setLabel("PARK")
+//                    DriveToSuperPositionState
+//                        .where("UP_PARK", 0)
+//                        .setLabel("PARK")
 
                 );
     }
