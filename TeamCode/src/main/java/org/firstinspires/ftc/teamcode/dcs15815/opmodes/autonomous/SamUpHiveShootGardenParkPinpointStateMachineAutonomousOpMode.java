@@ -46,24 +46,26 @@ public class SamUpHiveShootGardenParkPinpointStateMachineAutonomousOpMode extend
                         DriveToPositionState
                                 .where(new DefenderBotPosition(60, -12, 0), 0)
                                 .setLabel("MOVE AWAY FROM WALL")
+//                ).andThen(
+//                        DriveToPositionState
+//                                .where(new DefenderBotPosition(60, -12, -90), 0)
+//                                .setLabel("TURN")
+//                ).andThen(
+//                        DriveToPositionState
+//                                .where(new DefenderBotPosition(68.5, -12, -90), 0)
+//                                .setLabel("STRAFE BACK TO WALL")
                 ).andThen(
                         DriveToPositionState
-                                .where(new DefenderBotPosition(60, -12, -90), 0)
-                                .setLabel("TURN")
-                ).andThen(
-                        DriveToPositionState
-                                .where(new DefenderBotPosition(63.5, -12, -90), 0)
-                                .setLabel("STRAFE BACK TO WALL")
-                ).andThen(
-                        DriveToPositionState
-                                .where(new DefenderBotPosition(63.5, -69, -90), 0)
+                                .where(new DefenderBotPosition(78.5, -55, -90), 0)
+                                .setPowerOverride(.2)
                                 .setBeforeStart(() -> {
                                     bot.intake.turnOn();
-                                    sleep(350);
+                                    sleep(800);
                                 })
-                                .setBeforeStop(() -> {
-                                  bot.intake.turnOff();
-                                })
+//                                .setBeforeStop(() -> {
+//                                     sleep(1500);
+//                                  bot.intake.turnOff();
+//                                })
                                 .setLabel("HARVEST FROM GARDEN")
                 //Maybe we want to go shoot before parking, I don't really know
                 ).andThen(

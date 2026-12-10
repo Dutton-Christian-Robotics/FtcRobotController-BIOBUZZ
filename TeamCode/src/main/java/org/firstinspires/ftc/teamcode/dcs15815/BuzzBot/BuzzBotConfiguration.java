@@ -34,13 +34,20 @@ public class BuzzBotConfiguration {
 
 	/* PID Coefficients -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   -   - */
 
-	public static double DRIVETRAIN_AUTON_XPID_KP = 0.008;
-	public static double DRIVETRAIN_AUTON_XPID_KD = 0.00001;
+//	public static double DRIVETRAIN_AUTON_XPID_KP = 0.008;
+	public static double DRIVETRAIN_AUTON_XPID_KP = 0.0042;
+//	public static double DRIVETRAIN_AUTON_XPID_KD = 0.00001;
+	public static double DRIVETRAIN_AUTON_XPID_KD = 0.00006;
+//	public static double DRIVETRAIN_AUTON_XPID_ACCEL = 10;
 	public static double DRIVETRAIN_AUTON_XPID_ACCEL = 10;
 
-	public static double DRIVETRAIN_AUTON_YPID_KP = 0.008;
-	public static double DRIVETRAIN_AUTON_YPID_KD = 0.00001;
+//	public static double DRIVETRAIN_AUTON_YPID_KP = 0.008;
+	public static double DRIVETRAIN_AUTON_YPID_KP = 0.0042;
+	//	public static double DRIVETRAIN_AUTON_YPID_KD = 0.00001;
+	public static double DRIVETRAIN_AUTON_YPID_KD = 0.00006;
+//	public static double DRIVETRAIN_AUTON_YPID_ACCEL = 10;
 	public static double DRIVETRAIN_AUTON_YPID_ACCEL = 10;
+
 
 	public static double DRIVETRAIN_AUTON_HPID_KP = 5;
 	public static double DRIVETRAIN_AUTON_HPID_KD = 0;
@@ -85,7 +92,7 @@ public class BuzzBotConfiguration {
 
 
 	public static double SHOOTER_MOTOR_LIFT_POWER_MAX = 0.25;
-	public static long SHOOTER_TIME_AFTER_MOTOR_START = 250;
+	public static long SHOOTER_TIME_AFTER_MOTOR_START = 1000;
 
 	public static String SHOOTER_GATE_SERVO_LEFT_NAME = "gate_servo_left";
 	public static String SHOOTER_GATE_SERVO_RIGHT_NAME = "gate_servo_right";
@@ -144,23 +151,6 @@ public class BuzzBotConfiguration {
 	public static double NAVIGATION_TOLERANCE_Y = 7.0; // in degrees
 	public static double NAVIGATION_TOLERANCE_X = 1.0;
 
-	public static double NAVIGATION_X_KP = 0.2;
-	public static double NAVIGATION_X_KI = 0.4;
-	public static double NAVIGATION_X_KD = 0.03;
-
-	public static double NAVIGATION_Y_KP = 0.5;
-	public static double NAVIGATION_Y_KI = 4.5;
-	public static double NAVIGATION_Y_KD = 0.12;
-
-	public static double NAVIGATION_R_KP = 0.2;
-	public static double NAVIGATION_R_KI = 1.0;
-	public static double NAVIGATION_R_KD = 0.003;
-
-	public static double NAVIGATION_X_MAXPOWER = 0.6;
-	public static double NAVIGATION_Y_MAXPOWER = 0.3;
-	public static double NAVIGATION_R_MAXPOWER = 0.3;
-
-	public static long NAVIGATION_SETTLING_TIME = 400; //was 500
 
 	/* PRESETS -------------------------------------------------------- */
 

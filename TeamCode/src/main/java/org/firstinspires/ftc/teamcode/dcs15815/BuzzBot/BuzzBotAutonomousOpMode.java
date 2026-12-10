@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.dcs15815.BuzzBot;
 
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.dcs15815.DefenderFramework.DefenderUtilities.DefenderAlliance;
@@ -40,6 +41,10 @@ public abstract class BuzzBotAutonomousOpMode extends LinearOpMode {
         bot.abortOpMode = () -> isStopRequested();
 
         setup();
+
+        telemetry.addData("Determining alliance...", "");
+        telemetry.update();
+        bot.effects.setPattern(RevBlinkinLedDriver.BlinkinPattern.LARSON_SCANNER_GRAY);
 
         sleep(BuzzBotConfiguration.VISION_WAIT_FOR_READY_TIME_AUTONOMOUS);
         if (startingSide == StartingSide.UP) {
